@@ -99,7 +99,7 @@ This runs the auth, CRUD and isolation checks described above. It creates throwa
 | Command | What it does |
 | --- | --- |
 | `npm run dev` | Development server |
-| `npm run build` / `npm start` | Production build and server |
+| `npm run build` / `npm start` | Production build and server (the build also applies the schema if `DATABASE_URL` is set) |
 | `npm run db:migrate` | Applies `db/schema.sql`. Idempotent, safe to re-run |
 | `npm run db:seed` | Creates or resets the account in `SEED_EMAIL`/`SEED_PASSWORD` with sample data |
 | `npm run test:e2e` | End-to-end API tests against `BASE_URL` |
@@ -107,9 +107,8 @@ This runs the auth, CRUD and isolation checks described above. It creates throwa
 ## Deploying to Vercel
 
 1. Import the GitHub repo into Vercel. No build settings need changing.
-2. In the project's **Storage** tab, add a **Neon** Postgres database. This sets `DATABASE_URL` for the project.
-3. Run the migration once against that database: `vercel env pull .env.local && npm run db:migrate`.
-4. Deploy.
+2. In the project's **Storage** tab, add a **Neon** Postgres database and connect it to the project. This sets `DATABASE_URL`.
+3. Redeploy. `npm run build` applies `db/schema.sql` before building. The schema is idempotent, so every deploy brings the database up to date without a separate migration step.
 
 ## Project layout
 
