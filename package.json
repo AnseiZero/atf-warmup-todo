@@ -9,6 +9,7 @@
     "lint": "tsc --noEmit",
     "db:migrate": "node scripts/migrate.mjs",
     "db:seed": "node scripts/seed.mjs",
+    "db:seed:api": "node scripts/seed-api.mjs",
     "test:e2e": "node --test tests/api.test.mjs"
   },
   "engines": {

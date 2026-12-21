@@ -2,7 +2,8 @@
 
 A small to-do list web app with user accounts, built for the ATF AI Challenge warm-up exercise.
 
-- **Live app:** _LIVE_URL_
+- **Live app:** https://atf-warmup-todo.vercel.app
+- **Repository:** https://github.com/AnseiZero/atf-warmup-todo
 - **Test account:** shared privately with the ATF judges (it has two lists with a mix of done and open items).
 
 ## What it does
@@ -101,7 +102,8 @@ This runs the auth, CRUD and isolation checks described above. It creates throwa
 | `npm run dev` | Development server |
 | `npm run build` / `npm start` | Production build and server (the build also applies the schema if `DATABASE_URL` is set) |
 | `npm run db:migrate` | Applies `db/schema.sql`. Idempotent, safe to re-run |
-| `npm run db:seed` | Creates or resets the account in `SEED_EMAIL`/`SEED_PASSWORD` with sample data |
+| `npm run db:seed` | Creates or resets the account in `SEED_EMAIL`/`SEED_PASSWORD` with sample data (direct database access) |
+| `npm run db:seed:api` | Same, but through a deployment's public API (`BASE_URL`), so it needs no database credentials. This is how the live test account was created |
 | `npm run test:e2e` | End-to-end API tests against `BASE_URL` |
 
 ## Deploying to Vercel
@@ -135,4 +137,5 @@ tests/api.test.mjs                             end-to-end API tests
 - **No login rate limiting.** bcrypt slows down guessing, but repeated attempts aren't throttled or locked out.
 - **No real-time sync.** A change made on another device shows up after a page refresh, not live.
 - **"Clear completed" sends one delete request per item.** That's fine for normal list sizes. If some requests fail, those items are put back and an error is shown.
+- The live database also holds a few throwaway `@example.test` accounts, left behind when the end-to-end tests ran against production.
 - Items keep the order they were added in (open first, then done). There's no drag-and-drop reordering.
