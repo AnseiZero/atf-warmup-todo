@@ -2,7 +2,8 @@
 
 A small to-do list web app with user accounts, built for the ATF AI Challenge warm-up exercise.
 
-- **Live app:** https://atf-warmup-todo.vercel.app
+- **Live app:** https://todo.trackedincorp.org
+  (the same deployment is also at https://atf-warmup-todo.vercel.app, but some networks can't reach `*.vercel.app` addresses; use the first link if that one doesn't load)
 - **Repository:** https://github.com/AnseiZero/atf-warmup-todo
 - **Test account:** shared privately with the ATF judges (it has two lists with a mix of done and open items).
 
@@ -37,7 +38,7 @@ A small to-do list web app with user accounts, built for the ATF AI Challenge wa
 | Database | PostgreSQL. [Neon](https://neon.tech) serverless Postgres in production, via the Vercel integration |
 | DB client | [`postgres`](https://github.com/porsager/postgres) (postgres.js), using parameterised tagged-template queries |
 | Auth | Built into the app: `bcryptjs` password hashes (cost 12) and server-side sessions |
-| Hosting | [Vercel](https://vercel.com) (HTTPS everywhere) |
+| Hosting | [Vercel](https://vercel.com) (HTTPS everywhere), on the custom domain `todo.trackedincorp.org` |
 
 ### How data isolation works
 
@@ -138,4 +139,5 @@ tests/api.test.mjs                             end-to-end API tests
 - **No real-time sync.** A change made on another device shows up after a page refresh, not live.
 - **"Clear completed" sends one delete request per item.** That's fine for normal list sizes. If some requests fail, those items are put back and an error is shown.
 - The live database also holds a few throwaway `@example.test` accounts, left behind when the end-to-end tests ran against production.
+- Some networks (seen from a Nigerian ISP) time out on the default `*.vercel.app` address while other Vercel addresses work, which is why the app is served from a custom domain.
 - Items keep the order they were added in (open first, then done). There's no drag-and-drop reordering.
